@@ -35,5 +35,6 @@
  */
 dependencies {
     api("com.github.GTNewHorizons:NotEnoughItems:2.8.93-GTNH:dev")
+    compileOnly("com.github.GTNewHorizons:Controlling:2.1.9:dev") {transitive = false}
     devOnlyNonPublishable("com.github.GTNewHorizons:ForestryMC:4.11.26:dev")
 }
