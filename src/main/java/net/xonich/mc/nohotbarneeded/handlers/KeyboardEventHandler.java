@@ -43,16 +43,10 @@ public class KeyboardEventHandler implements IContainerInputHandler {
         if (keyCode != 0 && keyCode == keyID) {
             Slot slot = GuiContainerManager.getSlotMouseOver(gui);
             if (slot == null) return false;
-            int slotIdx = slot.getSlotIndex();
+            int slotIdx = getPlayerInventorySlotIndex(slot);
+            if (slotIdx < 0) return false;
 
             EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
-
-            // for some reason when player in creative mode slots on hotbar have 36+ indices
-            // TODO handle this case
-            if (slotIdx < 0 || slotIdx > 35) {
-                return false;
-            }
-
             if (slot.inventory == player.inventory) {
                 ItemStack stack = slot.getStack();
 
@@ -64,6 +58,14 @@ public class KeyboardEventHandler implements IContainerInputHandler {
 
         }
         return false;
+    }
+
+    private static int getPlayerInventorySlotIndex(Slot slot) {
+        int slotIdx = slot.getSlotIndex();
+        if (slotIdx >= 36 && slotIdx <= 44) {
+            return slotIdx - 36;
+        }
+        return slotIdx >= 0 && slotIdx <= 35 ? slotIdx : -1;
     }
 
     @Override
